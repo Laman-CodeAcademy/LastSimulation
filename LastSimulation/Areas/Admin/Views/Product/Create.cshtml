@@ -1,0 +1,34 @@
+﻿@using LastSimulation.ViewModels.ProductViewModels
+@model ProductCreateVM
+<div>
+    <div asp-validation-summary="All"></div>
+    <form method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label asp-for="Name">Name</label>
+            <input asp-for="Name" class="form-control" placeholder="Enter  name">
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Description">Description</label>
+            <input asp-for="Description" class="form-control" placeholder="Enter  Description">
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Price">Price</label>
+            <input asp-for="Price" class="form-control" placeholder="Enter Price">
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Image">Image</label>
+            <input asp-for="Image" class="form-control" placeholder="Enter Image">
+            <span asp-validation-for="Image" class="text-danger"></span>
+        </div>
+        <select asp-for="CategoryId">
+            @foreach(var category in ViewBag.Categories)
+            {
+                <option value="@category.Id">@category.Name</option>
+            }
+        </select>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>
